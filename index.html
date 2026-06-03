@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TCGCenter 大祕寶 | 航海王卡片拍賣網</title>
+  <!-- Google Fonts: Outfit & Inter for premium typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Inter:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 背景氣泡容器 -->
+  <div id="bubble-container"></div>
+  
+  <!-- 動態發光背景光暈 -->
+  <div class="glow-bg"></div>
+
+  <!-- 頂部玻璃導航欄 -->
+  <header class="glass-nav">
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <img src="public/images/illustrations/treasure_chest.png" alt="寶箱 LOGO" class="logo-img">
+        <span class="logo-text">大祕寶 <span>TCGCenter</span></span>
+      </a>
+      
+      <!-- 搜尋與篩選列 -->
+      <div class="search-bar-wrapper">
+        <input type="text" id="search-input" placeholder="搜尋航海王卡牌、公仔、周邊...">
+        <div class="search-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        </div>
+      </div>
+
+      <div class="nav-links">
+        <a href="https://tw.carousell.com/u/goat524/" target="_blank" class="nav-btn-primary">
+          <span>旋轉賣場</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero 橫幅區 -->
+  <section class="hero-section">
+    <div class="hero-container">
+      <div class="hero-content">
+        <div class="hero-badge">航海王卡牌專賣・公仔玩具・代購代售</div>
+        <h1 class="hero-title">航向偉大航道，<br>奪下屬於你的<span>大祕寶</span>！</h1>
+        <p class="hero-subtitle">🎁 滿 2000 即送閃卡 (含 SR / SEC)！賣場卡片價格合理皆可私訊殺價，快來尋找你的本命卡！</p>
+        <div class="hero-buttons">
+          <a href="#store-section" class="btn-gelly">立即尋寶</a>
+          <a href="https://tw.carousell.com/u/goat524/" target="_blank" class="btn-outline">聯絡賣家</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="sunny-ship-wrapper">
+          <img src="public/images/illustrations/thousand_sunny.png" alt="千陽號" class="sunny-ship">
+          <div class="water-reflection"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 卡片拍賣主區塊 -->
+  <main class="store-section" id="store-section">
+    <div class="store-container">
+      
+      <!-- 篩選控制面板 -->
+      <aside class="filter-panel glass-card">
+        <div class="filter-header">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+          <h2>篩選寶藏</h2>
+        </div>
+        
+        <div class="filter-group">
+          <h3>卡牌狀態</h3>
+          <div class="checkbox-group">
+            <label class="custom-checkbox">
+              <input type="checkbox" value="全新" class="status-filter" checked>
+              <span class="checkmark"></span>
+              全新商品
+            </label>
+            <label class="custom-checkbox">
+              <input type="checkbox" value="二手" class="status-filter" checked>
+              <span class="checkmark"></span>
+              二手良品
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <h3>價格排序</h3>
+          <select id="price-sort" class="glass-select">
+            <option value="default">預設排序</option>
+            <option value="asc">價格：由低到高</option>
+            <option value="desc">價格：由高到低</option>
+          </select>
+        </div>
+
+        <!-- 裝飾性角色插畫 -->
+        <div class="filter-decor">
+          <img src="public/images/illustrations/luffy_ocean.png" alt="路飛" class="decor-luffy">
+          <div class="decor-bubble"></div>
+        </div>
+      </aside>
+
+      <!-- 商品展示區 -->
+      <section class="products-area">
+        <div class="products-header">
+          <p class="results-count">正在載入大祕寶中的卡牌...</p>
+        </div>
+        <div class="products-grid" id="products-grid">
+          <!-- 卡片由 JavaScript 動態渲染 -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- 商品詳情彈窗 (Modal) -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="modal-wrapper glass-card">
+      <button class="modal-close" id="modal-close-btn">&times;</button>
+      <div class="modal-body">
+        <div class="modal-image-wrapper">
+          <img src="" alt="商品圖片" id="modal-product-img">
+          <div class="modal-shine"></div>
+        </div>
+        <div class="modal-info">
+          <div class="modal-status-badge" id="modal-product-status">全新</div>
+          <h2 class="modal-title" id="modal-product-title">商品名稱</h2>
+          <div class="modal-price" id="modal-product-price">NT$ 0</div>
+          
+          <div class="modal-divider"></div>
+          
+          <div class="modal-description">
+            <p>🏴‍☠️ <b>大祕寶 TCGCenter ｜ OPCG卡牌・公仔玩具・代購代售</b></p>
+            <p>這是一張精緻的航海王官方卡牌。我們的卡牌均保存良好，並附贈防塵保護套。滿 2000 送閃卡 (含SR/SEC)。合理殺價歡迎私訊！</p>
+          </div>
+          
+          <div class="modal-action">
+            <a href="" target="_blank" id="modal-buy-btn" class="btn-gelly buy-action-btn">
+              <span>前往 Carousell 購買</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="glass-footer">
+    <div class="footer-wave"></div>
+    <div class="footer-container">
+      <p>© 2026 大祕寶 TCGCenter. All Rights Reserved. 航海王卡牌・公仔玩具專賣</p>
+      <p class="footer-sub">網站 UI 設計參考 Frutiger Aero 風格</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="data/products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
